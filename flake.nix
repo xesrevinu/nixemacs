@@ -3,8 +3,8 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nix-doom-emacs = {
-      url = "github:marienz/nix-doom-emacs-unstraightened/14733217c48cb6e8b7434f2788a6dcf27482958a";
+    nix-doom-emacs-unstraightened = {
+      url = "github:marienz/nix-doom-emacs-unstraightened";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     flake-parts.url = "github:hercules-ci/flake-parts";
@@ -13,7 +13,7 @@
 
   outputs =
     {
-      nix-doom-emacs,
+      nix-doom-emacs-unstraightened,
       flake-parts,
       ...
     }@inputs:
@@ -37,10 +37,14 @@
           ...
         }:
         let
-          pkgs-with-doom = pkgs.extend nix-doom-emacs.overlays.default;
+          pkgs-with-doom = pkgs.extend nix-doom-emacs-unstraightened.overlays.default;
           doom-emacs = pkgs-with-doom.doomEmacs {
             doomDir = ./config;
             doomLocalDir = "~/.local/share/nix-doom";
+            experimentalFetchTree = true;
+            extraPackages = epkgs: with epkgs; pkgs.lib.optionals pkgs.stdenv.isLinux [
+              vterm
+            ];
           };
         in
         {
