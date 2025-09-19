@@ -33,7 +33,6 @@
         {
           config,
           pkgs,
-          system,
           ...
         }:
         let
@@ -42,9 +41,12 @@
             doomDir = ./config;
             doomLocalDir = "~/.local/share/nix-doom";
             experimentalFetchTree = true;
-            extraPackages = epkgs: with epkgs; pkgs.lib.optionals pkgs.stdenv.isLinux [
-              vterm
-            ];
+            extraPackages =
+              epkgs:
+              with epkgs;
+              pkgs.lib.optionals pkgs.stdenv.isLinux [
+                vterm
+              ];
           };
         in
         {
@@ -52,8 +54,7 @@
             name = "nixemacs";
             inputsFrom = [ config.treefmt.build.devShell ];
             buildInputs = with pkgs; [
-              # Additional development tools
-              git
+              nixd
             ];
           };
 

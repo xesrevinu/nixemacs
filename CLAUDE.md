@@ -55,8 +55,8 @@ This is a personal Emacs configuration built with nix-doom-emacs-unstraightened,
 #### Adding New Packages
 
 1. Add package declarations to `config/packages.el`
-2. Configure the package in `config/config.el`
-3. Enable relevant Doom modules in `config/init.el` if available
+1. Configure the package in `config/config.el`
+1. Enable relevant Doom modules in `config/init.el` if available
 
 #### Doom Modules
 
@@ -72,7 +72,8 @@ This is a personal Emacs configuration built with nix-doom-emacs-unstraightened,
 - Formatting tools are managed via treefmt
 
 # important-instruction-reminders
+
 Do what has been asked; nothing more, nothing less.
 NEVER create files unless they're absolutely necessary for achieving your goal.
 ALWAYS prefer editing an existing file to creating a new one.
-NEVER proactively create documentation files (*.md) or README files. Only create documentation files if explicitly requested by the User.
+NEVER proactively create documentation files (\*.md) or README files. Only create documentation files if explicitly requested by the User.
